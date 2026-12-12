@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@keyframes hero-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+/* FRAME */
+.hero-frame {
+  position: relative;
+  transform: rotate(35deg);
+  transition: transform 0.5s ease;
+}
+
+/* FRAME HOVER */
+.hero-frame-wrapper:hover .hero-frame {
+  transform: rotate(35deg) scale(1.03);
+}
+
+/* PHOTO WRAPPER */
+.hero-photo-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Membatalkan kemiringan figura */
+  transform: rotate(-35deg);
+
+  pointer-events: none;
+}
+
+/* PHOTO */
+.hero-photo {
+  width: 125%;
+  height: 115%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* SKILLS MARQUEE */
+
+.skill-marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+.skill-marquee-track {
+  width: max-content;
+  animation: skill-marquee-scroll var(--marquee-duration, 35s) linear infinite;
+  will-change: transform;
+}
+
+/* Infinite horizontal movement */
+@keyframes skill-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .skill-marquee-track {
+    animation: none;
+  }
+}
